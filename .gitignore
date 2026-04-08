@@ -1,0 +1,65 @@
+# ═══════════════════════════════════════════════════════════
+# WhatsApp Analyzer - Git Ignore Rules
+# CRITICAL: These files must NEVER be uploaded to GitHub
+# ═══════════════════════════════════════════════════════════
+
+# SENSITIVE DATA FILES (NEVER COMMIT THESE)
+data/chat.txt
+data/chat_anonymized.txt
+data/*.txt
+*.txt
+
+# Processed data (optional - can commit if anonymized)
+data/processed/*.csv
+data/processed/*.json
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+temp/
+tmp/
