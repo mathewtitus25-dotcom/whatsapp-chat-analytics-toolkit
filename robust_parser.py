@@ -48,13 +48,7 @@ class WhatsAppParser:
             r'(\d{1,2}/\d{1,2}/\d{2,4}),\s+(\d{1,2}:\d{2})\s*-\s*([^:]+):\s*(.*)'
         )
         
-        # Pattern 3: MM/DD/YYYY, HH:MM AM/PM - Sender: Message (US format)
-        # Example: "12/25/2024, 10:45 PM - Arjun: Hello everyone!"
-        self.pattern3 = re.compile(
-            r'(\d{1,2}/\d{1,2}/\d{2,4}),\s+(\d{1,2}:\d{2}\s*[APap][Mm])\s*-\s*([^:]+):\s*(.*)'
-        )
-        
-        # Pattern 4: System messages (no sender)
+        # Pattern 3: System messages (no sender)
         # Example: "25/12/2024, 10:45 PM - Messages and calls are end-to-end encrypted"
         self.system_pattern = re.compile(
             r'(\d{1,2}/\d{1,2}/\d{2,4}),\s+(\d{1,2}:\d{2}(?:\s*[APap][Mm])?)\s*-\s*(.+)'
@@ -280,7 +274,7 @@ class WhatsAppParser:
         df['Hour'] = df['DateTime'].dt.hour
         df['DayName'] = df['DateTime'].dt.day_name()
         df['Month'] = df['DateTime'].dt.month_name()
-        df['Week'] = df['DateTime'].dt.isocalendar().week
+        df['Week'] = df['DateTime'].dt.strftime('%G-W%V') # Year-Week (e.g. 2024-W12)
         df['Year'] = df['DateTime'].dt.year
         
         # Count system messages
